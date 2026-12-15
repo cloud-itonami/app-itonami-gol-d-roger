@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gol-d-roger-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGolDRoger",
+  "ontologySha256": "0d70532dc0a4b508702b22681c7da42a9d22e131da5714f813f3c2825370a51d",
+  "ontologyMetadataSha256": "071e7837de55c7b75aeacc7afa6300b9f50189a377a1362ff9c9dcfc8d8761aa",
+  "sdkTreeSha256": "5599d5c8a21489f11ba830a88f2dd5ecc8732fcfe67d5115ef06eb990f32130c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9798ccc1291ca599b10e0410315f283cad318c446cc1ea27665da9bdf084ff86"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6f4f1e7d19ed4857ee9b979e7daec7122a391c62a5a89f11cafc5f8a6c1470e8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d00186240f87c5b1f7a0ddefda6ba1bbbac7fbe1dbabd3f8254ad7c285de70ee"
+    },
+    {
+      "path": "sdk/ontology/actions/auditVaultInventory.ts",
+      "sha256": "95c70c5388f9f343357a2832f51e940b29a99e9ac84d8d2c11a5c4094e5b3294"
+    },
+    {
+      "path": "sdk/ontology/actions/disposeTaxLot.ts",
+      "sha256": "304d351b5c56a202a172b5e0c1307dd21204029c736817cd72cc71b66be519e8"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshSpotPrice.ts",
+      "sha256": "e676e23fa110ab6a48a50eeed88225f07c40b83d176426f7543fb3aa964b4674"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGoldHolding.ts",
+      "sha256": "5e357919a3746e92699ed87c1927b889f286329fcb677312138a8534aae7418d"
+    },
+    {
+      "path": "sdk/ontology/actions/runRiskAssessment.ts",
+      "sha256": "7adbb71ba362bc711a07dad7984d3f28b0a665b7cf0d6401b458ed667ccc6fa7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ec4e323c2ae4a20ccd379b5c42c4faee91d29b58f92170e1d4b44148ca1207cd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "137da39a0f8e5368e8ea17b174946e6de41ebf7f60a611825a17423869682452"
+    },
+    {
+      "path": "sdk/ontology/objects/GoldFuturesContract.ts",
+      "sha256": "ffd6f30a2642fd58b0f37a3def0b404270bbca8a926e41d26e848f10923975b5"
+    },
+    {
+      "path": "sdk/ontology/objects/GoldHolding.ts",
+      "sha256": "d986ee3978976a0e4b867897cb7d35b8affdb279c941e3a4026992949359deb4"
+    },
+    {
+      "path": "sdk/ontology/objects/GoldSpotPrice.ts",
+      "sha256": "428500f895f6078aa05b5c80523cbabf3918862d746ef6690bbc9a5988c7407a"
+    },
+    {
+      "path": "sdk/ontology/objects/RiskAssessment.ts",
+      "sha256": "040bace3bb3ab27f8e14cdc9645e7e4989100b3bf14510b6cba8540010e44222"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxLot.ts",
+      "sha256": "17409d1370e197ccfd10dd68fba141698efaf48c6a9f65be48e96f4d306c5210"
+    },
+    {
+      "path": "sdk/ontology/objects/VaultInventory.ts",
+      "sha256": "a65299c99f2588596a9284e2967d70bab2eab32a87445ffee740fd3553ddeaa0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
