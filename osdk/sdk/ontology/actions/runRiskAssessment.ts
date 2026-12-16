@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runRiskAssessment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentTimestamp: {
-      displayName: 'AssessmentTimestamp';
+    assessmentComplete: {
+      displayName: 'AssessmentComplete';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    assessmentDate: {
+      displayName: 'AssessmentDate';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    counterpartyExposure: {
+      displayName: 'CounterpartyExposure';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +65,23 @@ export namespace runRiskAssessment {
       nullable: false;
       type: 'string';
     };
-    isFlaggedForReview: {
-      displayName: 'IsFlaggedForReview';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    riskScore: {
-      displayName: 'RiskScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskTier: {
+      displayName: 'RiskTier';
       multiplicity: false;
       nullable: false;
-      type: 'double';
-    };
-    scenarioCount: {
-      displayName: 'ScenarioCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,8 +95,8 @@ export namespace runRiskAssessment {
       nullable: false;
       type: 'string';
     };
-    var95Usd: {
-      displayName: 'Var95Usd';
+    varValue: {
+      displayName: 'VarValue';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,10 +104,16 @@ export namespace runRiskAssessment {
   };
 
   /**
-   * Execute the risk engine against Arrow-table scenarios and produce a new risk score.
+   * Execute the risk engine to compute VaR, counterparty exposure, and risk tier for the portfolio.
    */
   export interface Params {
-    readonly assessmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly assessmentComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly assessmentDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly counterpartyExposure?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +125,23 @@ export namespace runRiskAssessment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFlaggedForReview?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scenarioCount: ActionParam.PrimitiveType<'integer'>;
+    readonly riskTier: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly var95Usd: ActionParam.PrimitiveType<'double'>;
+    readonly varValue: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the risk engine against Arrow-table scenarios and produce a new risk score.
+     * Execute the risk engine to compute VaR, counterparty exposure, and risk tier for the portfolio.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runRiskAssessment.Params,
@@ -132,29 +156,32 @@ export namespace runRiskAssessment {
 }
 
 /**
- * Execute the risk engine against Arrow-table scenarios and produce a new risk score.
+ * Execute the risk engine to compute VaR, counterparty exposure, and risk tier for the portfolio.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [assessmentComplete]
+ * @param {ActionParam.PrimitiveType<"timestamp">} assessmentDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [counterpartyExposure]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFlaggedForReview]
- * @param {ActionParam.PrimitiveType<"double">} riskScore
- * @param {ActionParam.PrimitiveType<"integer">} scenarioCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} riskTier
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} var95Usd
+ * @param {ActionParam.PrimitiveType<"double">} varValue
  */
 export interface runRiskAssessment extends ActionDefinition<runRiskAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runRiskAssessment';
-    description: 'Execute the risk engine against Arrow-table scenarios and produce a new risk score.';
+    description: 'Execute the risk engine to compute VaR, counterparty exposure, and risk tier for the portfolio.';
     displayName: 'Run Risk Assessment';
     modifiedEntities: {
       RiskAssessment: {

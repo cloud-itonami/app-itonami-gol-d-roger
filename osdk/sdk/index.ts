@@ -14,6 +14,8 @@ export {
   GoldFuturesContract,
   GoldHolding,
   GoldSpotPrice,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RiskAssessment,
   TaxLot,
   VaultInventory,

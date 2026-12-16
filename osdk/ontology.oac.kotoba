@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.goldrogergoldassetmanagement.ontology
+(ontology cloud.itonami.goldassetmanagement.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-gol-d-roger")
-  (:iri-base "https://itonami.cloud/ns/gol-d-roger-gold-asset-management#")
+  (:iri-base "https://itonami.cloud/ns/gold-asset-management#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :gol-d-roger-gold-asset-management/GoldSpotPrice
+  (class :gold-asset-management/GoldSpotPrice
     (:extends [:kotoba/Resource])
-    (:implements [:gol-d-roger-gold-asset-management/DomainGovernedArtifact])
-    (:primary-key :gol-d-roger-gold-asset-management/entityId)
-    (:required [:gol-d-roger-gold-asset-management/entityId :gol-d-roger-gold-asset-management/pricePerOunceUsd :gol-d-roger-gold-asset-management/pricePerGramUsd :gol-d-roger-gold-asset-management/currencyCode :gol-d-roger-gold-asset-management/quoteTimestamp :gol-d-roger-gold-asset-management/sourceActorId])
-    (:invariant "Every GoldHolding must be linked to at least one TaxLot and one VaultInventory before it can be included in a RiskAssessment.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gold-asset-management/entityId)
+    (:required [:gold-asset-management/entityId :gold-asset-management/currencyCode :gold-asset-management/pricePerOunce :gold-asset-management/priceTimestamp :gold-asset-management/sourceActorId])
+    (:invariant "Every GoldHolding must be linked to exactly one VaultInventory and have at least one associated TaxLot before disposal actions may execute.")
     (:meaning "governance"))
 
-  (class :gol-d-roger-gold-asset-management/GoldFuturesContract
+  (class :gold-asset-management/GoldFuturesContract
     (:extends [:kotoba/Resource])
-    (:implements [:gol-d-roger-gold-asset-management/DomainGovernedArtifact])
-    (:primary-key :gol-d-roger-gold-asset-management/entityId)
-    (:required [:gol-d-roger-gold-asset-management/entityId :gol-d-roger-gold-asset-management/contractSymbol :gol-d-roger-gold-asset-management/expiryDate :gol-d-roger-gold-asset-management/strikePriceUsd :gol-d-roger-gold-asset-management/positionSide :gol-d-roger-gold-asset-management/contractSizeOz])
-    (:invariant "GoldSpotPrice records must originate from a registered ISIC/ISCO actor; quotes older than 24 hours are considered stale and must be refreshe")
-    (:meaning "data-integrity"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gold-asset-management/entityId)
+    (:required [:gold-asset-management/entityId :gold-asset-management/contractSymbol :gold-asset-management/expiryDate :gold-asset-management/settlementPrice :gold-asset-management/openInterest])
+    (:invariant "GoldSpotPrice records must have a sourceActorId and egressPermitted flag set before any GoldFuturesContract can reference them for pricing.")
+    (:meaning "validation"))
 
-  (class :gol-d-roger-gold-asset-management/GoldHolding
+  (class :gold-asset-management/GoldHolding
     (:extends [:kotoba/Resource])
-    (:implements [:gol-d-roger-gold-asset-management/DomainGovernedArtifact])
-    (:primary-key :gol-d-roger-gold-asset-management/entityId)
-    (:required [:gol-d-roger-gold-asset-management/entityId :gol-d-roger-gold-asset-management/holdingType :gol-d-roger-gold-asset-management/weightGrams :gol-d-roger-gold-asset-management/purityFineness :gol-d-roger-gold-asset-management/acquisitionCostUsd :gol-d-roger-gold-asset-management/custodianId])
-    (:invariant "A VaultInventory with isSealed=true must not have any GoldHolding linked to it that is not recorded in the vault's last audit.")
-    (:meaning "operational-safety"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gold-asset-management/entityId)
+    (:required [:gold-asset-management/entityId :gold-asset-management/holdingType :gold-asset-management/weightGrams :gold-asset-management/purityFineness :gold-asset-management/acquisitionDate :gold-asset-management/custodianId])
+    (:invariant "RiskAssessment records require assessmentComplete to be true and all linked GoldHoldings to have current VaultInventory auditStatus of compl")
+    (:meaning "admission"))
 
-  (class :gol-d-roger-gold-asset-management/VaultInventory
+  (class :gold-asset-management/VaultInventory
     (:extends [:kotoba/Resource])
-    (:implements [:gol-d-roger-gold-asset-management/DomainGovernedArtifact])
-    (:primary-key :gol-d-roger-gold-asset-management/entityId)
-    (:required [:gol-d-roger-gold-asset-management/entityId :gol-d-roger-gold-asset-management/vaultName :gol-d-roger-gold-asset-management/vaultLocation :gol-d-roger-gold-asset-management/totalWeightGrams :gol-d-roger-gold-asset-management/lastAuditTimestamp :gol-d-roger-gold-asset-management/isSealed])
-    (:invariant "TaxLots linked to a single GoldHolding must have strictly increasing lotDate values; no two lots may share the same acquisition timestamp.")
-    (:meaning "temporal-ordering"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gold-asset-management/entityId)
+    (:required [:gold-asset-management/entityId :gold-asset-management/vaultCode :gold-asset-management/totalWeightGrams :gold-asset-management/lastAuditDate :gold-asset-management/auditStatus])
+    (:invariant "TaxLot disposal actions require validationDigest to match the SHA-256 of the current holding state and disposalDate to be after acquisitionD")
+    (:meaning "gate"))
 
-  (class :gol-d-roger-gold-asset-management/TaxLot
+  (class :gold-asset-management/TaxLot
     (:extends [:kotoba/Resource])
-    (:implements [:gol-d-roger-gold-asset-management/DomainGovernedArtifact])
-    (:primary-key :gol-d-roger-gold-asset-management/entityId)
-    (:required [:gol-d-roger-gold-asset-management/entityId :gol-d-roger-gold-asset-management/lotDate :gol-d-roger-gold-asset-management/quantityGrams :gol-d-roger-gold-asset-management/costBasisUsd :gol-d-roger-gold-asset-management/holdingPeriodDays :gol-d-roger-gold-asset-management/isDisposed])
-    (:invariant "When a RiskAssessment's riskScore exceeds 0.7, the associated GoldHolding must be flagged for manual review and the assessment's isFlaggedFo")
-    (:meaning "alerting"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gold-asset-management/entityId)
+    (:required [:gold-asset-management/entityId :gold-asset-management/lotSymbol :gold-asset-management/acquisitionCost :gold-asset-management/disposalProceeds :gold-asset-management/disposalDate])
+    (:invariant "VaultInventory egressPermitted must be true before any GoldHolding linked to that vault can be transferred to an external custodian.")
+    (:meaning "control"))
 
-  (class :gol-d-roger-gold-asset-management/RiskAssessment
+  (class :gold-asset-management/RiskAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:gol-d-roger-gold-asset-management/DomainGovernedArtifact])
-    (:primary-key :gol-d-roger-gold-asset-management/entityId)
-    (:required [:gol-d-roger-gold-asset-management/entityId :gol-d-roger-gold-asset-management/riskScore :gol-d-roger-gold-asset-management/var95Usd :gol-d-roger-gold-asset-management/scenarioCount :gol-d-roger-gold-asset-management/assessmentTimestamp :gol-d-roger-gold-asset-management/isFlaggedForReview])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :gold-asset-management/entityId)
+    (:required [:gold-asset-management/entityId :gold-asset-management/assessmentDate :gold-asset-management/varValue :gold-asset-management/riskTier :gold-asset-management/counterpartyExposure :gold-asset-management/assessmentComplete])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A risk engine output record evaluating portfolio exposure and Arrow-table scenarios."))
+    (:meaning "Risk engine output record evaluating portfolio-level gold exposure and counterparty risk."))
 
-  (relation :gol-d-roger-gold-asset-management/holdingHasSpotPrice
-    (:from :gol-d-roger-gold-asset-management/GoldHolding)
-    (:to :gol-d-roger-gold-asset-management/GoldSpotPrice)
-    (:foreign-key :gol-d-roger-gold-asset-management/entityId))
+  (relation :gold-asset-management/holdingLinkedToVault
+    (:from :gold-asset-management/GoldHolding)
+    (:to :gold-asset-management/VaultInventory)
+    (:foreign-key :gold-asset-management/entityId))
 
-  (relation :gol-d-roger-gold-asset-management/holdingHasTaxLot
-    (:from :gol-d-roger-gold-asset-management/GoldHolding)
-    (:to :gol-d-roger-gold-asset-management/TaxLot)
-    (:foreign-key :gol-d-roger-gold-asset-management/entityId))
+  (relation :gold-asset-management/taxLotLinkedToHolding
+    (:from :gold-asset-management/TaxLot)
+    (:to :gold-asset-management/GoldHolding)
+    (:foreign-key :gold-asset-management/entityId))
 
-  (relation :gol-d-roger-gold-asset-management/vaultStoresHolding
-    (:from :gol-d-roger-gold-asset-management/VaultInventory)
-    (:to :gol-d-roger-gold-asset-management/GoldHolding)
-    (:foreign-key :gol-d-roger-gold-asset-management/entityId))
+  (relation :gold-asset-management/riskAssessmentCoversHolding
+    (:from :gold-asset-management/RiskAssessment)
+    (:to :gold-asset-management/GoldHolding)
+    (:foreign-key :gold-asset-management/entityId))
 
-  (relation :gol-d-roger-gold-asset-management/futuresContractHasSpotPrice
-    (:from :gol-d-roger-gold-asset-management/GoldFuturesContract)
-    (:to :gol-d-roger-gold-asset-management/GoldSpotPrice)
-    (:foreign-key :gol-d-roger-gold-asset-management/entityId))
+  (relation :gold-asset-management/futuresContractPricedAgainstSpot
+    (:from :gold-asset-management/GoldFuturesContract)
+    (:to :gold-asset-management/GoldSpotPrice)
+    (:foreign-key :gold-asset-management/entityId))
 
-  (relation :gol-d-roger-gold-asset-management/riskAssessmentCoversHolding
-    (:from :gol-d-roger-gold-asset-management/RiskAssessment)
-    (:to :gol-d-roger-gold-asset-management/GoldHolding)
-    (:foreign-key :gol-d-roger-gold-asset-management/entityId))
+  (relation :gold-asset-management/vaultInventoryAuditedByRiskAssessment
+    (:from :gold-asset-management/VaultInventory)
+    (:to :gold-asset-management/RiskAssessment)
+    (:foreign-key :gold-asset-management/entityId))
 
-  (action :gol-d-roger-gold-asset-management/refresh-spot-price
-    (:target :gol-d-roger-gold-asset-management/GoldSpotPrice)
+  (cross-relation :gold-asset-management/goldAssetManagementToRepositoryAnchor
+    (:from :gold-asset-management/GoldSpotPrice)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :gold-asset-management/repositoryAnchorId))
+
+  (cross-relation :gold-asset-management/goldAssetManagementToCanonicalParent
+    (:from :gold-asset-management/GoldSpotPrice)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :gold-asset-management/canonicalTargetId))
+
+  (action :gold-asset-management/register-gold-holding
+    (:target :gold-asset-management/GoldHolding)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger an XRPC fan-out to ISIC/ISCO actors to update the latest gold spot price."))
+    (:meaning "Create a new gold holding record with type, weight, purity, and custodian assignment."))
 
-  (action :gol-d-roger-gold-asset-management/register-gold-holding
-    (:target :gol-d-roger-gold-asset-management/GoldHolding)
+  (action :gold-asset-management/dispose-tax-lot
+    (:target :gold-asset-management/TaxLot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or update a gold holding record with weight, purity, and custodian details."))
+    (:meaning "Record a disposal event for a tax lot, computing capital gains and updating validation digest."))
 
-  (action :gol-d-roger-gold-asset-management/audit-vault-inventory
-    (:target :gol-d-roger-gold-asset-management/VaultInventory)
+  (action :gold-asset-management/refresh-spot-price
+    (:target :gold-asset-management/GoldSpotPrice)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run a vault audit, updating lastAuditTimestamp and verifying totalWeightGrams."))
+    (:meaning "Trigger an XRPC fan-out to ISIC/ISCO actors to update the gold spot price observation."))
 
-  (action :gol-d-roger-gold-asset-management/dispose-tax-lot
-    (:target :gol-d-roger-gold-asset-management/TaxLot)
+  (action :gold-asset-management/run-risk-assessment
+    (:target :gold-asset-management/RiskAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a tax lot as disposed and compute realized gain/loss."))
+    (:meaning "Execute the risk engine to compute VaR, counterparty exposure, and risk tier for the portfolio."))
 
-  (action :gol-d-roger-gold-asset-management/run-risk-assessment
-    (:target :gol-d-roger-gold-asset-management/RiskAssessment)
+  (action :gold-asset-management/audit-vault-inventory
+    (:target :gold-asset-management/VaultInventory)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute the risk engine against Arrow-table scenarios and produce a new risk score."))
+    (:meaning "Initiate a vault audit cycle, reconciling physical inventory against system-of-record holdings."))
 
 )

@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GoldHolding } from './GoldHolding.js';
 import type { GoldFuturesContract } from './GoldFuturesContract.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,34 @@ import type {
 
 export namespace GoldSpotPrice {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currencyCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pricePerGramUsd'
-    | 'pricePerOunceUsd'
-    | 'quoteTimestamp'
+    | 'ontologyVerificationState'
+    | 'pricePerOunce'
+    | 'priceTimestamp'
+    | 'repositoryAnchorId'
     | 'sourceActorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly futuresContract: $SingleLinkAccessor<GoldFuturesContract>;
-    readonly holding: $SingleLinkAccessor<GoldHolding>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly futuresContracts: $SingleLinkAccessor<GoldFuturesContract>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +86,27 @@ export namespace GoldSpotPrice {
     /**
      *   property status: active
      *
-     *   display name: 'PricePerGramUsd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pricePerGramUsd: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PricePerOunceUsd'
+     *   display name: 'PricePerOunce'
      */
-    readonly pricePerOunceUsd: $PropType['double'] | undefined;
+    readonly pricePerOunce: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuoteTimestamp'
+     *   display name: 'PriceTimestamp'
      */
-    readonly quoteTimestamp: $PropType['timestamp'] | undefined;
+    readonly priceTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +155,7 @@ export interface GoldSpotPrice extends $ObjectTypeDefinition {
     strictProps: GoldSpotPrice.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GoldSpotPrice';
-    description: 'A point-in-time spot price record for gold, sourced from XRPC fan-out to ISIC/ISCO actors.';
+    description: 'Real-time spot price record for physical gold, sourced from XRPC fan-out to ISIC/ISCO actors.';
     displayName: 'Gold Spot Price';
     icon: {
       type: 'blueprint';
@@ -148,19 +164,26 @@ export interface GoldSpotPrice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      futuresContract: $ObjectMetadata.Link<GoldFuturesContract, false>;
-      holding: $ObjectMetadata.Link<GoldHolding, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      futuresContracts: $ObjectMetadata.Link<GoldFuturesContract, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +223,27 @@ export interface GoldSpotPrice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PricePerGramUsd'
+       *   display name: 'OntologyVerificationState'
        */
-      pricePerGramUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PricePerOunceUsd'
+       *   display name: 'PricePerOunce'
        */
-      pricePerOunceUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      pricePerOunce: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuoteTimestamp'
+       *   display name: 'PriceTimestamp'
        */
-      quoteTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      priceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

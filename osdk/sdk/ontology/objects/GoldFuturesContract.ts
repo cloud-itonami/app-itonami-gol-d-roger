@@ -17,7 +17,7 @@ import type {
 
 export namespace GoldFuturesContract {
   export type PropertyKeys =
-    | 'contractSizeOz'
+    | 'canonicalTargetId'
     | 'contractSymbol'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,22 +25,24 @@ export namespace GoldFuturesContract {
     | 'executionMode'
     | 'expiryDate'
     | 'governanceStatus'
-    | 'positionSide'
-    | 'strikePriceUsd'
+    | 'ontologyVerificationState'
+    | 'openInterest'
+    | 'repositoryAnchorId'
+    | 'settlementPrice'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly spotPriceRecords: GoldSpotPrice.ObjectSet;
+    readonly spotPriceRecord: GoldSpotPrice.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContractSizeOz'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contractSizeOz: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace GoldFuturesContract {
     /**
      *   property status: active
      *
-     *   display name: 'PositionSide'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly positionSide: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StrikePriceUsd'
+     *   display name: 'OpenInterest'
      */
-    readonly strikePriceUsd: $PropType['double'] | undefined;
+    readonly openInterest: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementPrice'
+     */
+    readonly settlementPrice: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface GoldFuturesContract extends $ObjectTypeDefinition {
     strictProps: GoldFuturesContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GoldFuturesContract';
-    description: 'A gold futures contract with expiry, strike, and position data.';
+    description: 'Futures contract specification and pricing data for gold derivative instruments.';
     displayName: 'Gold Futures Contract';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface GoldFuturesContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      spotPriceRecords: $ObjectMetadata.Link<GoldSpotPrice, true>;
+      spotPriceRecord: $ObjectMetadata.Link<GoldSpotPrice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface GoldFuturesContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContractSizeOz'
+       *   display name: 'CanonicalTargetId'
        */
-      contractSizeOz: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface GoldFuturesContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PositionSide'
+       *   display name: 'OntologyVerificationState'
        */
-      positionSide: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StrikePriceUsd'
+       *   display name: 'OpenInterest'
        */
-      strikePriceUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      openInterest: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementPrice'
+       */
+      settlementPrice: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
