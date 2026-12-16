@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GoldSpotPrice } from './GoldSpotPrice.js';
-import type { TaxLot } from './TaxLot.js';
 import type { VaultInventory } from './VaultInventory.js';
+import type { TaxLot } from './TaxLot.js';
 import type { RiskAssessment } from './RiskAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,7 +19,8 @@ import type {
 
 export namespace GoldHolding {
   export type PropertyKeys =
-    | 'acquisitionCostUsd'
+    | 'acquisitionDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'custodianId'
     | 'egressPermitted'
@@ -28,25 +28,32 @@ export namespace GoldHolding {
     | 'executionMode'
     | 'governanceStatus'
     | 'holdingType'
+    | 'ontologyVerificationState'
     | 'purityFineness'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'weightGrams';
 
   export interface Links {
-    readonly riskAssessment: $SingleLinkAccessor<RiskAssessment>;
-    readonly spotPriceRecords: GoldSpotPrice.ObjectSet;
-    readonly taxLots: TaxLot.ObjectSet;
-    readonly vault: $SingleLinkAccessor<VaultInventory>;
+    readonly riskAssessments: $SingleLinkAccessor<RiskAssessment>;
+    readonly taxLots: $SingleLinkAccessor<TaxLot>;
+    readonly vaultRecord: VaultInventory.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcquisitionCostUsd'
+     *   display name: 'AcquisitionDate'
      */
-    readonly acquisitionCostUsd: $PropType['double'] | undefined;
+    readonly acquisitionDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +99,21 @@ export namespace GoldHolding {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PurityFineness'
      */
     readonly purityFineness: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +162,7 @@ export interface GoldHolding extends $ObjectTypeDefinition {
     strictProps: GoldHolding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GoldHolding';
-    description: 'A physical, paper, or digital gold holding tracked in the portfolio.';
+    description: 'Record of a physical, paper, or digital gold holding position.';
     displayName: 'Gold Holding';
     icon: {
       type: 'blueprint';
@@ -152,16 +171,15 @@ export interface GoldHolding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      riskAssessment: $ObjectMetadata.Link<RiskAssessment, false>;
-      spotPriceRecords: $ObjectMetadata.Link<GoldSpotPrice, true>;
-      taxLots: $ObjectMetadata.Link<TaxLot, true>;
-      vault: $ObjectMetadata.Link<VaultInventory, false>;
+      riskAssessments: $ObjectMetadata.Link<RiskAssessment, false>;
+      taxLots: $ObjectMetadata.Link<TaxLot, false>;
+      vaultRecord: $ObjectMetadata.Link<VaultInventory, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +188,15 @@ export interface GoldHolding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcquisitionCostUsd'
+       *   display name: 'AcquisitionDate'
        */
-      acquisitionCostUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      acquisitionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +242,21 @@ export interface GoldHolding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PurityFineness'
        */
       purityFineness: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

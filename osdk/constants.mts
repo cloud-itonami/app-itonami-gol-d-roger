@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-gol-d-roger" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-gol-d-roger-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.goldrogergoldassetmanagement" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.goldassetmanagement" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiGolDRoger" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Gol-d-Roger Gold Asset Management Ontology" as const;
-export const ONTOLOGY_SUMMARY = "A domain ontology for gold spot and futures pricing, physical/paper/digital holdings, vault inventory, and tax-lot tracking, modeled after the gol-d-roger design document's control plane and risk engi" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/gol-d-roger-gold-asset-management-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Gol-d-Roger Gold Asset Management" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for gold spot and futures pricing, physical and paper holdings, vault inventory, tax lots, and risk assessment within the ISIC Rev.5 6630 financial services domain." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "goldAssetManagementToRepositoryAnchor",
+    "fromObject": "GoldSpotPrice",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "goldAssetManagementToCanonicalParent",
+    "fromObject": "GoldSpotPrice",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/gold-asset-management-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -25,24 +47,24 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "RiskAssessment": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "refresh-spot-price": {
-    "objectType": "GoldSpotPrice",
-    "primaryKey": "entityId"
-  },
   "register-gold-holding": {
     "objectType": "GoldHolding",
-    "primaryKey": "entityId"
-  },
-  "audit-vault-inventory": {
-    "objectType": "VaultInventory",
     "primaryKey": "entityId"
   },
   "dispose-tax-lot": {
     "objectType": "TaxLot",
     "primaryKey": "entityId"
   },
+  "refresh-spot-price": {
+    "objectType": "GoldSpotPrice",
+    "primaryKey": "entityId"
+  },
   "run-risk-assessment": {
     "objectType": "RiskAssessment",
+    "primaryKey": "entityId"
+  },
+  "audit-vault-inventory": {
+    "objectType": "VaultInventory",
     "primaryKey": "entityId"
   }
 } as const;

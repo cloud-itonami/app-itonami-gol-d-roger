@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerGoldHolding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acquisitionCostUsd: {
-      displayName: 'AcquisitionCostUsd';
+    acquisitionDate: {
+      displayName: 'AcquisitionDate';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,11 +65,23 @@ export namespace registerGoldHolding {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     purityFineness: {
       displayName: 'PurityFineness';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,12 @@ export namespace registerGoldHolding {
   };
 
   /**
-   * Create or update a gold holding record with weight, purity, and custodian details.
+   * Create a new gold holding record with type, weight, purity, and custodian assignment.
    */
   export interface Params {
-    readonly acquisitionCostUsd?: ActionParam.PrimitiveType<'double'> | null;
+    readonly acquisitionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,7 +125,11 @@ export namespace registerGoldHolding {
 
     readonly holdingType: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly purityFineness: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerGoldHolding {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a gold holding record with weight, purity, and custodian details.
+     * Create a new gold holding record with type, weight, purity, and custodian assignment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerGoldHolding.Params,
@@ -132,13 +156,14 @@ export namespace registerGoldHolding {
 }
 
 /**
- * Create or update a gold holding record with weight, purity, and custodian details.
+ * Create a new gold holding record with type, weight, purity, and custodian assignment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [acquisitionCostUsd]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [acquisitionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} [custodianId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -146,7 +171,9 @@ export namespace registerGoldHolding {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} holdingType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} purityFineness
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"double">} weightGrams
@@ -154,7 +181,7 @@ export namespace registerGoldHolding {
 export interface registerGoldHolding extends ActionDefinition<registerGoldHolding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerGoldHolding';
-    description: 'Create or update a gold holding record with weight, purity, and custodian details.';
+    description: 'Create a new gold holding record with type, weight, purity, and custodian assignment.';
     displayName: 'Register Gold Holding';
     modifiedEntities: {
       GoldHolding: {

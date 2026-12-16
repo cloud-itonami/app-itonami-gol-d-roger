@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace disposeTaxLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    costBasisUsd: {
-      displayName: 'CostBasisUsd';
+    acquisitionCost: {
+      displayName: 'AcquisitionCost';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    disposalDate: {
+      displayName: 'DisposalDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    disposalProceeds: {
+      displayName: 'DisposalProceeds';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,29 +65,23 @@ export namespace disposeTaxLot {
       nullable: false;
       type: 'string';
     };
-    holdingPeriodDays: {
-      displayName: 'HoldingPeriodDays';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    isDisposed: {
-      displayName: 'IsDisposed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lotDate: {
-      displayName: 'LotDate';
+    lotSymbol: {
+      displayName: 'LotSymbol';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    quantityGrams: {
-      displayName: 'QuantityGrams';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,18 @@ export namespace disposeTaxLot {
   };
 
   /**
-   * Mark a tax lot as disposed and compute realized gain/loss.
+   * Record a disposal event for a tax lot, computing capital gains and updating validation digest.
    */
   export interface Params {
-    readonly costBasisUsd: ActionParam.PrimitiveType<'double'>;
+    readonly acquisitionCost: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly disposalDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly disposalProceeds: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +119,11 @@ export namespace disposeTaxLot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly holdingPeriodDays?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly lotSymbol: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDisposed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lotDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly quantityGrams: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace disposeTaxLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a tax lot as disposed and compute realized gain/loss.
+     * Record a disposal event for a tax lot, computing capital gains and updating validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: disposeTaxLot.Params,
@@ -132,29 +148,31 @@ export namespace disposeTaxLot {
 }
 
 /**
- * Mark a tax lot as disposed and compute realized gain/loss.
+ * Record a disposal event for a tax lot, computing capital gains and updating validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} costBasisUsd
+ * @param {ActionParam.PrimitiveType<"double">} acquisitionCost
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [disposalDate]
+ * @param {ActionParam.PrimitiveType<"double">} disposalProceeds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [holdingPeriodDays]
- * @param {ActionParam.PrimitiveType<"boolean">} [isDisposed]
- * @param {ActionParam.PrimitiveType<"timestamp">} lotDate
- * @param {ActionParam.PrimitiveType<"double">} quantityGrams
+ * @param {ActionParam.PrimitiveType<"string">} lotSymbol
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface disposeTaxLot extends ActionDefinition<disposeTaxLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'disposeTaxLot';
-    description: 'Mark a tax lot as disposed and compute realized gain/loss.';
+    description: 'Record a disposal event for a tax lot, computing capital gains and updating validation digest.';
     displayName: 'Dispose Tax Lot';
     modifiedEntities: {
       TaxLot: {

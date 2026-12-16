@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GoldHolding } from './GoldHolding.js';
+import type { VaultInventory } from './VaultInventory.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,52 @@ import type {
 
 export namespace RiskAssessment {
   export type PropertyKeys =
-    | 'assessmentTimestamp'
+    | 'assessmentComplete'
+    | 'assessmentDate'
+    | 'canonicalTargetId'
+    | 'counterpartyExposure'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFlaggedForReview'
-    | 'riskScore'
-    | 'scenarioCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskTier'
     | 'updatedAt'
     | 'validationDigest'
-    | 'var95Usd';
+    | 'varValue';
 
   export interface Links {
-    readonly coveredHoldings: GoldHolding.ObjectSet;
+    readonly holdingRecord: GoldHolding.ObjectSet;
+    readonly vaultInventories: $SingleLinkAccessor<VaultInventory>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'AssessmentComplete'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly assessmentComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssessmentDate'
+     */
+    readonly assessmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CounterpartyExposure'
+     */
+    readonly counterpartyExposure: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +97,21 @@ export namespace RiskAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsFlaggedForReview'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isFlaggedForReview: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioCount'
+     *   display name: 'RiskTier'
      */
-    readonly scenarioCount: $PropType['integer'] | undefined;
+    readonly riskTier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +127,9 @@ export namespace RiskAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'Var95Usd'
+     *   display name: 'VarValue'
      */
-    readonly var95Usd: $PropType['double'] | undefined;
+    readonly varValue: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +160,7 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
     strictProps: RiskAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RiskAssessment';
-    description: 'A risk engine output record evaluating portfolio exposure and Arrow-table scenarios.';
+    description: 'Risk engine output record evaluating portfolio-level gold exposure and counterparty risk.';
     displayName: 'Risk Assessment';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredHoldings: $ObjectMetadata.Link<GoldHolding, true>;
+      holdingRecord: $ObjectMetadata.Link<GoldHolding, true>;
+      vaultInventories: $ObjectMetadata.Link<VaultInventory, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +185,27 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'AssessmentComplete'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assessmentComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssessmentDate'
+       */
+      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CounterpartyExposure'
+       */
+      counterpartyExposure: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +239,21 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFlaggedForReview'
+       *   display name: 'OntologyVerificationState'
        */
-      isFlaggedForReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioCount'
+       *   display name: 'RiskTier'
        */
-      scenarioCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      riskTier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +269,9 @@ export interface RiskAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Var95Usd'
+       *   display name: 'VarValue'
        */
-      var95Usd: $PropertyDef<'double', 'nullable', 'single'>;
+      varValue: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.RiskAssessment';
     status: 'ACTIVE';

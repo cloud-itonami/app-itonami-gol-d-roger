@@ -17,36 +17,56 @@ import type {
 
 export namespace TaxLot {
   export type PropertyKeys =
-    | 'costBasisUsd'
+    | 'acquisitionCost'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disposalDate'
+    | 'disposalProceeds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'holdingPeriodDays'
-    | 'isDisposed'
-    | 'lotDate'
-    | 'quantityGrams'
+    | 'lotSymbol'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly holding: $SingleLinkAccessor<GoldHolding>;
+    readonly holdingRecord: GoldHolding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CostBasisUsd'
+     *   display name: 'AcquisitionCost'
      */
-    readonly costBasisUsd: $PropType['double'] | undefined;
+    readonly acquisitionCost: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisposalDate'
+     */
+    readonly disposalDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisposalProceeds'
+     */
+    readonly disposalProceeds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +94,21 @@ export namespace TaxLot {
     /**
      *   property status: active
      *
-     *   display name: 'HoldingPeriodDays'
+     *   display name: 'LotSymbol'
      */
-    readonly holdingPeriodDays: $PropType['integer'] | undefined;
+    readonly lotSymbol: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDisposed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDisposed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lotDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'QuantityGrams'
-     */
-    readonly quantityGrams: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface TaxLot extends $ObjectTypeDefinition {
     strictProps: TaxLot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TaxLot';
-    description: 'A tax lot record for gold acquisitions, used for capital gains tracking.';
+    description: 'Tax lot record for gold disposals, tracking acquisition cost basis and capital gains.';
     displayName: 'Tax Lot';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface TaxLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      holding: $ObjectMetadata.Link<GoldHolding, false>;
+      holdingRecord: $ObjectMetadata.Link<GoldHolding, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +175,33 @@ export interface TaxLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CostBasisUsd'
+       *   display name: 'AcquisitionCost'
        */
-      costBasisUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      acquisitionCost: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisposalDate'
+       */
+      disposalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisposalProceeds'
+       */
+      disposalProceeds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +229,21 @@ export interface TaxLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoldingPeriodDays'
+       *   display name: 'LotSymbol'
        */
-      holdingPeriodDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      lotSymbol: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDisposed'
+       *   display name: 'OntologyVerificationState'
        */
-      isDisposed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      lotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'QuantityGrams'
-       */
-      quantityGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

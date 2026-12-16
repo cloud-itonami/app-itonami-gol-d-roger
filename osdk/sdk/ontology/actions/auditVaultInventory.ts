@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace auditVaultInventory {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    auditStatus: {
+      displayName: 'AuditStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +53,23 @@ export namespace auditVaultInventory {
       nullable: false;
       type: 'string';
     };
-    isSealed: {
-      displayName: 'IsSealed';
+    lastAuditDate: {
+      displayName: 'LastAuditDate';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastAuditTimestamp: {
-      displayName: 'LastAuditTimestamp';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalWeightGrams: {
       displayName: 'TotalWeightGrams';
@@ -71,14 +89,8 @@ export namespace auditVaultInventory {
       nullable: false;
       type: 'string';
     };
-    vaultLocation: {
-      displayName: 'VaultLocation';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    vaultName: {
-      displayName: 'VaultName';
+    vaultCode: {
+      displayName: 'VaultCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,13 @@ export namespace auditVaultInventory {
   };
 
   /**
-   * Run a vault audit, updating lastAuditTimestamp and verifying totalWeightGrams.
+   * Initiate a vault audit cycle, reconciling physical inventory against system-of-record holdings.
    */
   export interface Params {
+    readonly auditStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,9 +115,11 @@ export namespace auditVaultInventory {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSealed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastAuditDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastAuditTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalWeightGrams: ActionParam.PrimitiveType<'double'>;
 
@@ -109,15 +127,13 @@ export namespace auditVaultInventory {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vaultLocation: ActionParam.PrimitiveType<'string'>;
-
-    readonly vaultName: ActionParam.PrimitiveType<'string'>;
+    readonly vaultCode: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a vault audit, updating lastAuditTimestamp and verifying totalWeightGrams.
+     * Initiate a vault audit cycle, reconciling physical inventory against system-of-record holdings.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: auditVaultInventory.Params,
@@ -132,29 +148,31 @@ export namespace auditVaultInventory {
 }
 
 /**
- * Run a vault audit, updating lastAuditTimestamp and verifying totalWeightGrams.
+ * Initiate a vault audit cycle, reconciling physical inventory against system-of-record holdings.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [auditStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSealed]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAuditTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastAuditDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} totalWeightGrams
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vaultLocation
- * @param {ActionParam.PrimitiveType<"string">} vaultName
+ * @param {ActionParam.PrimitiveType<"string">} vaultCode
  */
 export interface auditVaultInventory extends ActionDefinition<auditVaultInventory.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'auditVaultInventory';
-    description: 'Run a vault audit, updating lastAuditTimestamp and verifying totalWeightGrams.';
+    description: 'Initiate a vault audit cycle, reconciling physical inventory against system-of-record holdings.';
     displayName: 'Audit Vault Inventory';
     modifiedEntities: {
       VaultInventory: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "audit-vault-inventory": {
       "apiName": "audit-vault-inventory",
-      "description": "Run a vault audit, updating lastAuditTimestamp and verifying totalWeightGrams.",
+      "description": "Initiate a vault audit cycle, reconciling physical inventory against system-of-record holdings.",
       "displayName": "Audit Vault Inventory",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "auditStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuditStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,21 +118,30 @@
             }
           }
         },
-        "isSealed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSealed",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastAuditTimestamp": {
+        "lastAuditDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAuditTimestamp",
+          "displayName": "LastAuditDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -145,21 +172,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vaultLocation": {
+        "vaultCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VaultLocation",
-          "required": true,
-          "typeClasses": []
-        },
-        "vaultName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VaultName",
+          "displayName": "VaultCode",
           "required": true,
           "typeClasses": []
         }
@@ -169,7 +187,7 @@
     },
     "dispose-tax-lot": {
       "apiName": "dispose-tax-lot",
-      "description": "Mark a tax lot as disposed and compute realized gain/loss.",
+      "description": "Record a disposal event for a tax lot, computing capital gains and updating validation digest.",
       "displayName": "Dispose Tax Lot",
       "operations": [
         {
@@ -178,13 +196,22 @@
         }
       ],
       "parameters": {
-        "costBasisUsd": {
+        "acquisitionCost": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CostBasisUsd",
+          "displayName": "AcquisitionCost",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -193,6 +220,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "disposalDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisposalDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "disposalProceeds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DisposalProceeds",
           "required": true,
           "typeClasses": []
         },
@@ -276,40 +321,31 @@
             }
           }
         },
-        "holdingPeriodDays": {
+        "lotSymbol": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "HoldingPeriodDays",
-          "required": false,
-          "typeClasses": []
-        },
-        "isDisposed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDisposed",
-          "required": false,
-          "typeClasses": []
-        },
-        "lotDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LotDate",
+          "displayName": "LotSymbol",
           "required": true,
           "typeClasses": []
         },
-        "quantityGrams": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "QuantityGrams",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +372,7 @@
     },
     "refresh-spot-price": {
       "apiName": "refresh-spot-price",
-      "description": "Trigger an XRPC fan-out to ISIC/ISCO actors to update the latest gold spot price.",
+      "description": "Trigger an XRPC fan-out to ISIC/ISCO actors to update the gold spot price observation.",
       "displayName": "Refresh Spot Price",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,30 +488,39 @@
             }
           }
         },
-        "pricePerGramUsd": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pricePerOunce": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PricePerGramUsd",
+          "displayName": "PricePerOunce",
           "required": true,
           "typeClasses": []
         },
-        "pricePerOunceUsd": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PricePerOunceUsd",
-          "required": true,
-          "typeClasses": []
-        },
-        "quoteTimestamp": {
+        "priceTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "QuoteTimestamp",
+          "displayName": "PriceTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +557,7 @@
     },
     "register-gold-holding": {
       "apiName": "register-gold-holding",
-      "description": "Create or update a gold holding record with weight, purity, and custodian details.",
+      "description": "Create a new gold holding record with type, weight, purity, and custodian assignment.",
       "displayName": "Register Gold Holding",
       "operations": [
         {
@@ -512,12 +566,21 @@
         }
       ],
       "parameters": {
-        "acquisitionCostUsd": {
+        "acquisitionDate": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AcquisitionCostUsd",
+          "displayName": "AcquisitionDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -628,6 +691,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "purityFineness": {
           "dataType": {
             "type": "double"
@@ -635,6 +707,15 @@
           "description": "",
           "displayName": "PurityFineness",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +751,7 @@
     },
     "run-risk-assessment": {
       "apiName": "run-risk-assessment",
-      "description": "Execute the risk engine against Arrow-table scenarios and produce a new risk score.",
+      "description": "Execute the risk engine to compute VaR, counterparty exposure, and risk tier for the portfolio.",
       "displayName": "Run Risk Assessment",
       "operations": [
         {
@@ -679,12 +760,39 @@
         }
       ],
       "parameters": {
-        "assessmentTimestamp": {
+        "assessmentComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AssessmentComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "assessmentDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssessmentTimestamp",
+          "displayName": "AssessmentDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "counterpartyExposure": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CounterpartyExposure",
           "required": false,
           "typeClasses": []
         },
@@ -777,30 +885,30 @@
             }
           }
         },
-        "isFlaggedForReview": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsFlaggedForReview",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "riskScore": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RiskScore",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "scenarioCount": {
+        "riskTier": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ScenarioCount",
+          "displayName": "RiskTier",
           "required": true,
           "typeClasses": []
         },
@@ -822,12 +930,12 @@
           "required": true,
           "typeClasses": []
         },
-        "var95Usd": {
+        "varValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Var95Usd",
+          "displayName": "VarValue",
           "required": true,
           "typeClasses": []
         }
@@ -838,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-gol-d-roger under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "GoldFuturesContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,10 +1057,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "spotPriceRecords",
+          "apiName": "spotPriceRecord",
           "cardinality": "MANY",
-          "displayName": "spotPriceRecords",
-          "linkTypeRid": "ri.GoldFuturesContract.futures-contract-has-spot-price.GoldSpotPrice",
+          "displayName": "spotPriceRecord",
+          "linkTypeRid": "ri.GoldFuturesContract.futures-contract-priced-against-spot.GoldSpotPrice",
           "objectTypeApiName": "GoldSpotPrice",
           "status": "ACTIVE"
         }
@@ -969,7 +1069,7 @@
         "aliases": [],
         "apiName": "GoldFuturesContract",
         "datasources": [],
-        "description": "A gold futures contract with expiry, strike, and position data.",
+        "description": "Futures contract specification and pricing data for gold derivative instruments.",
         "displayName": "Gold Futures Contract",
         "icon": {
           "color": "#2D72D2",
@@ -979,12 +1079,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contractSizeOz": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ContractSizeOz",
-            "rid": "ri.GoldFuturesContract.contractSizeOz",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GoldFuturesContract.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1075,24 +1175,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "positionSide": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PositionSide",
-            "rid": "ri.GoldFuturesContract.positionSide",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GoldFuturesContract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "strikePriceUsd": {
+          "openInterest": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "OpenInterest",
+            "rid": "ri.GoldFuturesContract.openInterest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GoldFuturesContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementPrice": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "StrikePriceUsd",
-            "rid": "ri.GoldFuturesContract.strikePriceUsd",
+            "displayName": "SettlementPrice",
+            "rid": "ri.GoldFuturesContract.settlementPrice",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1257,7 @@
     "GoldHolding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,34 +1266,26 @@
       },
       "linkTypes": [
         {
-          "apiName": "spotPriceRecords",
+          "apiName": "vaultRecord",
           "cardinality": "MANY",
-          "displayName": "spotPriceRecords",
-          "linkTypeRid": "ri.GoldHolding.holding-has-spot-price.GoldSpotPrice",
-          "objectTypeApiName": "GoldSpotPrice",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "taxLots",
-          "cardinality": "MANY",
-          "displayName": "taxLots",
-          "linkTypeRid": "ri.GoldHolding.holding-has-tax-lot.TaxLot",
-          "objectTypeApiName": "TaxLot",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "vault",
-          "cardinality": "ONE",
-          "displayName": "vault",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VaultInventory.vault-stores-holding.GoldHolding",
+          "displayName": "vaultRecord",
+          "linkTypeRid": "ri.GoldHolding.holding-linked-to-vault.VaultInventory",
           "objectTypeApiName": "VaultInventory",
           "status": "ACTIVE"
         },
         {
-          "apiName": "riskAssessment",
+          "apiName": "taxLots",
           "cardinality": "ONE",
-          "displayName": "riskAssessment",
+          "displayName": "taxLots",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TaxLot.tax-lot-linked-to-holding.GoldHolding",
+          "objectTypeApiName": "TaxLot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "riskAssessments",
+          "cardinality": "ONE",
+          "displayName": "riskAssessments",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.RiskAssessment.risk-assessment-covers-holding.GoldHolding",
           "objectTypeApiName": "RiskAssessment",
@@ -1180,7 +1296,7 @@
         "aliases": [],
         "apiName": "GoldHolding",
         "datasources": [],
-        "description": "A physical, paper, or digital gold holding tracked in the portfolio.",
+        "description": "Record of a physical, paper, or digital gold holding position.",
         "displayName": "Gold Holding",
         "icon": {
           "color": "#2D72D2",
@@ -1190,12 +1306,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acquisitionCostUsd": {
+          "acquisitionDate": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "AcquisitionCostUsd",
-            "rid": "ri.GoldHolding.acquisitionCostUsd",
+            "displayName": "AcquisitionDate",
+            "rid": "ri.GoldHolding.acquisitionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GoldHolding.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1286,12 +1414,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GoldHolding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "purityFineness": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PurityFineness",
             "rid": "ri.GoldHolding.purityFineness",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GoldHolding.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1344,7 +1496,7 @@
     "GoldSpotPrice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1353,21 +1505,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "holding",
+          "apiName": "futuresContracts",
           "cardinality": "ONE",
-          "displayName": "holding",
+          "displayName": "futuresContracts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GoldHolding.holding-has-spot-price.GoldSpotPrice",
-          "objectTypeApiName": "GoldHolding",
+          "linkTypeRid": "ri.GoldFuturesContract.futures-contract-priced-against-spot.GoldSpotPrice",
+          "objectTypeApiName": "GoldFuturesContract",
           "status": "ACTIVE"
         },
         {
-          "apiName": "futuresContract",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "futuresContract",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GoldFuturesContract.futures-contract-has-spot-price.GoldSpotPrice",
-          "objectTypeApiName": "GoldFuturesContract",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gold-asset-management-to-repository-anchor.GoldSpotPrice",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gold-asset-management-to-canonical-parent.GoldSpotPrice",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1375,7 +1536,7 @@
         "aliases": [],
         "apiName": "GoldSpotPrice",
         "datasources": [],
-        "description": "A point-in-time spot price record for gold, sourced from XRPC fan-out to ISIC/ISCO actors.",
+        "description": "Real-time spot price record for physical gold, sourced from XRPC fan-out to ISIC/ISCO actors.",
         "displayName": "Gold Spot Price",
         "icon": {
           "color": "#2D72D2",
@@ -1385,6 +1546,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GoldSpotPrice.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1457,36 +1630,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pricePerGramUsd": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PricePerGramUsd",
-            "rid": "ri.GoldSpotPrice.pricePerGramUsd",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GoldSpotPrice.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pricePerOunceUsd": {
+          "pricePerOunce": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PricePerOunceUsd",
-            "rid": "ri.GoldSpotPrice.pricePerOunceUsd",
+            "displayName": "PricePerOunce",
+            "rid": "ri.GoldSpotPrice.pricePerOunce",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quoteTimestamp": {
+          "priceTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "QuoteTimestamp",
-            "rid": "ri.GoldSpotPrice.quoteTimestamp",
+            "displayName": "PriceTimestamp",
+            "rid": "ri.GoldSpotPrice.priceTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GoldSpotPrice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1724,7 @@
     "RiskAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,11 +1733,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredHoldings",
+          "apiName": "holdingRecord",
           "cardinality": "MANY",
-          "displayName": "coveredHoldings",
+          "displayName": "holdingRecord",
           "linkTypeRid": "ri.RiskAssessment.risk-assessment-covers-holding.GoldHolding",
           "objectTypeApiName": "GoldHolding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "vaultInventories",
+          "cardinality": "ONE",
+          "displayName": "vaultInventories",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VaultInventory.vault-inventory-audited-by-risk-assessment.RiskAssessment",
+          "objectTypeApiName": "VaultInventory",
           "status": "ACTIVE"
         }
       ],
@@ -1560,7 +1754,7 @@
         "aliases": [],
         "apiName": "RiskAssessment",
         "datasources": [],
-        "description": "A risk engine output record evaluating portfolio exposure and Arrow-table scenarios.",
+        "description": "Risk engine output record evaluating portfolio-level gold exposure and counterparty risk.",
         "displayName": "Risk Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1570,12 +1764,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessmentTimestamp": {
+          "assessmentComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AssessmentComplete",
+            "rid": "ri.RiskAssessment.assessmentComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "assessmentDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssessmentTimestamp",
-            "rid": "ri.RiskAssessment.assessmentTimestamp",
+            "displayName": "AssessmentDate",
+            "rid": "ri.RiskAssessment.assessmentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RiskAssessment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "counterpartyExposure": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CounterpartyExposure",
+            "rid": "ri.RiskAssessment.counterpartyExposure",
             "status": {
               "type": "active"
             },
@@ -1642,36 +1872,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFlaggedForReview": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsFlaggedForReview",
-            "rid": "ri.RiskAssessment.isFlaggedForReview",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RiskAssessment.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskScore": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RiskScore",
-            "rid": "ri.RiskAssessment.riskScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RiskAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scenarioCount": {
+          "riskTier": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ScenarioCount",
-            "rid": "ri.RiskAssessment.scenarioCount",
+            "displayName": "RiskTier",
+            "rid": "ri.RiskAssessment.riskTier",
             "status": {
               "type": "active"
             },
@@ -1702,12 +1932,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "var95Usd": {
+          "varValue": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Var95Usd",
-            "rid": "ri.RiskAssessment.var95Usd",
+            "displayName": "VarValue",
+            "rid": "ri.RiskAssessment.varValue",
             "status": {
               "type": "active"
             },
@@ -1724,7 +1954,7 @@
     "TaxLot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1733,11 +1963,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "holding",
-          "cardinality": "ONE",
-          "displayName": "holding",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GoldHolding.holding-has-tax-lot.TaxLot",
+          "apiName": "holdingRecord",
+          "cardinality": "MANY",
+          "displayName": "holdingRecord",
+          "linkTypeRid": "ri.TaxLot.tax-lot-linked-to-holding.GoldHolding",
           "objectTypeApiName": "GoldHolding",
           "status": "ACTIVE"
         }
@@ -1746,7 +1975,7 @@
         "aliases": [],
         "apiName": "TaxLot",
         "datasources": [],
-        "description": "A tax lot record for gold acquisitions, used for capital gains tracking.",
+        "description": "Tax lot record for gold disposals, tracking acquisition cost basis and capital gains.",
         "displayName": "Tax Lot",
         "icon": {
           "color": "#2D72D2",
@@ -1756,12 +1985,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "costBasisUsd": {
+          "acquisitionCost": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CostBasisUsd",
-            "rid": "ri.TaxLot.costBasisUsd",
+            "displayName": "AcquisitionCost",
+            "rid": "ri.TaxLot.acquisitionCost",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxLot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1774,6 +2015,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.TaxLot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disposalDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DisposalDate",
+            "rid": "ri.TaxLot.disposalDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disposalProceeds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DisposalProceeds",
+            "rid": "ri.TaxLot.disposalProceeds",
             "status": {
               "type": "active"
             },
@@ -1828,48 +2093,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "holdingPeriodDays": {
+          "lotSymbol": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HoldingPeriodDays",
-            "rid": "ri.TaxLot.holdingPeriodDays",
+            "displayName": "LotSymbol",
+            "rid": "ri.TaxLot.lotSymbol",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDisposed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDisposed",
-            "rid": "ri.TaxLot.isDisposed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxLot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotDate": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LotDate",
-            "rid": "ri.TaxLot.lotDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "quantityGrams": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "QuantityGrams",
-            "rid": "ri.TaxLot.quantityGrams",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxLot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1910,7 +2163,7 @@
     "VaultInventory": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1919,11 +2172,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "storedHoldings",
-          "cardinality": "MANY",
-          "displayName": "storedHoldings",
-          "linkTypeRid": "ri.VaultInventory.vault-stores-holding.GoldHolding",
+          "apiName": "holdings",
+          "cardinality": "ONE",
+          "displayName": "holdings",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GoldHolding.holding-linked-to-vault.VaultInventory",
           "objectTypeApiName": "GoldHolding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "riskAssessmentRecord",
+          "cardinality": "MANY",
+          "displayName": "riskAssessmentRecord",
+          "linkTypeRid": "ri.VaultInventory.vault-inventory-audited-by-risk-assessment.RiskAssessment",
+          "objectTypeApiName": "RiskAssessment",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2193,7 @@
         "aliases": [],
         "apiName": "VaultInventory",
         "datasources": [],
-        "description": "A vault record tracking stored gold bars, coins, or digital certificates.",
+        "description": "Vault-level inventory aggregation tracking stored gold bars, coins, and allocated holdings.",
         "displayName": "Vault Inventory",
         "icon": {
           "color": "#2D72D2",
@@ -1941,6 +2203,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "auditStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuditStatus",
+            "rid": "ri.VaultInventory.auditStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VaultInventory.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2001,24 +2287,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSealed": {
+          "lastAuditDate": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsSealed",
-            "rid": "ri.VaultInventory.isSealed",
+            "displayName": "LastAuditDate",
+            "rid": "ri.VaultInventory.lastAuditDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAuditTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastAuditTimestamp",
-            "rid": "ri.VaultInventory.lastAuditTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VaultInventory.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VaultInventory.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2061,24 +2359,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vaultLocation": {
+          "vaultCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VaultLocation",
-            "rid": "ri.VaultInventory.vaultLocation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "vaultName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VaultName",
-            "rid": "ri.VaultInventory.vaultName",
+            "displayName": "VaultCode",
+            "rid": "ri.VaultInventory.vaultCode",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2377,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "goldAssetManagementGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "goldAssetManagementGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gold-asset-management-to-repository-anchor.GoldSpotPrice",
+          "objectTypeApiName": "GoldSpotPrice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "goldAssetManagementDomainItems",
+          "cardinality": "MANY",
+          "displayName": "goldAssetManagementDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gold-asset-management-to-canonical-parent.GoldSpotPrice",
+          "objectTypeApiName": "GoldSpotPrice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGolDRoger",
-    "description": "A domain ontology for gold spot and futures pricing, physical/paper/digital holdings, vault inventory, and tax-lot tracking, modeled after the gol-d-roger design document's control plane and risk engi",
-    "displayName": "Gol-d-Roger Gold Asset Management Ontology",
+    "description": "Ontology for gold spot and futures pricing, physical and paper holdings, vault inventory, tax lots, and risk assessment within the ISIC Rev.5 6630 financial services domain.",
+    "displayName": "Gol-d-Roger Gold Asset Management",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gol-d-roger-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

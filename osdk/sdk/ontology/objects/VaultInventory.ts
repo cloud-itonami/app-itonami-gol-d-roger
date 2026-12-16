@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GoldHolding } from './GoldHolding.js';
+import type { RiskAssessment } from './RiskAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,39 @@ import type {
 
 export namespace VaultInventory {
   export type PropertyKeys =
+    | 'auditStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSealed'
-    | 'lastAuditTimestamp'
+    | 'lastAuditDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalWeightGrams'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vaultLocation'
-    | 'vaultName';
+    | 'vaultCode';
 
   export interface Links {
-    readonly storedHoldings: GoldHolding.ObjectSet;
+    readonly holdings: $SingleLinkAccessor<GoldHolding>;
+    readonly riskAssessmentRecord: RiskAssessment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuditStatus'
+     */
+    readonly auditStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +84,21 @@ export namespace VaultInventory {
     /**
      *   property status: active
      *
-     *   display name: 'IsSealed'
+     *   display name: 'LastAuditDate'
      */
-    readonly isSealed: $PropType['boolean'] | undefined;
+    readonly lastAuditDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,15 +120,9 @@ export namespace VaultInventory {
     /**
      *   property status: active
      *
-     *   display name: 'VaultLocation'
+     *   display name: 'VaultCode'
      */
-    readonly vaultLocation: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VaultName'
-     */
-    readonly vaultName: $PropType['string'] | undefined;
+    readonly vaultCode: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +153,7 @@ export interface VaultInventory extends $ObjectTypeDefinition {
     strictProps: VaultInventory.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VaultInventory';
-    description: 'A vault record tracking stored gold bars, coins, or digital certificates.';
+    description: 'Vault-level inventory aggregation tracking stored gold bars, coins, and allocated holdings.';
     displayName: 'Vault Inventory';
     icon: {
       type: 'blueprint';
@@ -146,18 +162,31 @@ export interface VaultInventory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      storedHoldings: $ObjectMetadata.Link<GoldHolding, true>;
+      holdings: $ObjectMetadata.Link<GoldHolding, false>;
+      riskAssessmentRecord: $ObjectMetadata.Link<RiskAssessment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuditStatus'
+       */
+      auditStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +220,21 @@ export interface VaultInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSealed'
+       *   display name: 'LastAuditDate'
        */
-      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastAuditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,15 +256,9 @@ export interface VaultInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VaultLocation'
+       *   display name: 'VaultCode'
        */
-      vaultLocation: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VaultName'
-       */
-      vaultName: $PropertyDef<'string', 'nullable', 'single'>;
+      vaultCode: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.VaultInventory';
     status: 'ACTIVE';
